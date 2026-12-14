@@ -1,0 +1,121 @@
+.header {
+  position: absolute;
+  top: 52px;
+  left: 50%;
+  z-index: 10;
+  width: 1184px;
+  height: 48px;
+  transform: translateX(-50%);
+}
+
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin: 0 auto;
+  height: 48px;
+}
+
+.logo {
+  flex-shrink: 0;
+  color: #fbfbfb;
+  font-family: "Helvetica Neue", sans-serif;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 28px;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.block {
+  display: flex;
+  align-items: center;
+  gap: 92px;
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+}
+
+.link {
+  color: #fbfbfb;
+  font-family: "Helvetica Neue", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.auth {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.loginButton,
+.registerButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  box-sizing: border-box;
+  border-radius: 30px;
+  color: #fbfbfb;
+  font-family: "Helvetica Neue", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.loginButton {
+  width: 124px;
+  border: 1px solid rgba(251, 251, 251, 0.4);
+  background: transparent;
+}
+
+.registerButton {
+  width: 168px;
+  border: none;
+  background: #f03f3b;
+}
+
+@media (max-width: 1220px) {
+  .header {
+    width: calc(100% - 64px);
+  }
+
+  .block {
+    gap: 40px;
+  }
+}
+
+@media (max-width: 700px) {
+  .header {
+    top: 24px;
+    width: calc(100% - 32px);
+  }
+
+  .block {
+    gap: 16px;
+  }
+
+  .navigation {
+    gap: 16px;
+  }
+
+  .loginButton,
+  .registerButton {
+    width: auto;
+    padding: 0 14px;
+    font-size: 14px;
+  }
+}

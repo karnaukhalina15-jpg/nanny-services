@@ -1,0 +1,172 @@
+.card {
+  display: flex;
+  gap: 24px;
+  padding: 24px;
+  width: 100%;
+  max-width: 1184px;
+  min-height: 318px;
+  box-sizing: border-box;
+
+  background: #fbfbfb;
+  border-radius: 24px;
+}
+
+.avatarWrapper {
+  position: relative;
+  box-sizing: border-box;
+  width: 120px;
+  height: 120px;
+  padding: 10px;
+  flex-shrink: 0;
+  border: 2px solid rgba(240, 63, 59, 0.2);
+  border-radius: 30px;
+}
+
+.avatar {
+  display: block;
+  width: 96px;
+  height: 96px;
+  border-radius: 15px;
+  object-fit: cover;
+}
+
+.onlineIndicator {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  width: 14px;
+  height: 14px;
+  box-sizing: border-box;
+  border: 2px solid #fbfbfb;
+  border-radius: 50%;
+  background: #38cd3e;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+}
+
+.name {
+  margin: 0 0 16px;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.info {
+  margin: 8px 0;
+  color: #555555;
+  line-height: 1.5;
+}
+
+.price {
+  font-weight: 700;
+  color: #10a37f;
+}
+
+/* Top information */
+
+.topInfo {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+  font-family: "Helvetica Neue", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  color: #11101c;
+}
+
+.category {
+  color: #8a8a8a;
+}
+
+/* Location, rating and price */
+
+.detailsInfo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-left: 24px;
+  border-left: 1px solid rgba(17, 16, 28, 0.2);
+}
+
+.infoGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.star {
+  color: #ffc531;
+  font-size: 18px;
+}
+
+.priceHighlight {
+  color: #38cd3e;
+  font-weight: 500;
+}
+
+/* Read more */
+
+.readMore {
+  margin-top: 16px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #10a37f;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.readMore:hover {
+  text-decoration: underline;
+}
+
+/* Appointment button */
+
+.appointmentButton {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 14px 28px;
+  width: 215px;
+  height: 48px;
+  box-sizing: border-box;
+  background: #f03f3b;
+  border: none;
+  border-radius: 30px;
+  font-family: "Helvetica Neue", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  color: #fbfbfb;
+  cursor: pointer;
+  transition: background-color 250ms ease;
+}
+
+.appointmentButton:hover {
+  background: #d92f2b;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .card {
+    flex-direction: column;
+  }
+
+  .avatar {
+    width: 100px;
+    height: 100px;
+  }
+
+  .detailsInfo {
+    flex-wrap: wrap;
+    padding-left: 12px;
+    gap: 10px;
+  }
+}

@@ -1,0 +1,29 @@
+.page {
+  min-height: calc(100vh - 88px);
+  padding: 64px 24px 80px;
+  background: #f3f3f3;
+  box-sizing: border-box;
+}
+
+.container {
+  width: 100%;
+  max-width: 1184px;
+  margin: 0 auto;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  margin-top: 32px;
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding: 32px 16px 48px;
+  }
+
+  .list {
+    gap: 24px;
+  }
+}

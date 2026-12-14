@@ -1,0 +1,74 @@
+.filters {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: 226px;
+  margin-bottom: 32px;
+  z-index: 2;
+}
+
+.label {
+  font-family: "Helvetica Neue", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+  color: #8a8a89;
+}
+
+.select {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 226px;
+  height: 48px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 14px;
+  background: #f03f3b;
+  color: #fbfbfb;
+  font-family: "Helvetica Neue", sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.arrow {
+  font-size: 24px;
+  line-height: 1;
+}
+
+.dropdown {
+  position: absolute;
+  top: 82px;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 226px;
+  padding: 8px 0;
+  margin: 0;
+  list-style: none;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 20px 69px rgba(0, 0, 0, 0.07);
+}
+
+.option {
+  width: 100%;
+  padding: 6px 18px;
+  border: none;
+  background: transparent;
+  text-align: left;
+  font-family: "Helvetica Neue", sans-serif;
+  font-size: 18px;
+  line-height: 20px;
+  color: rgba(17, 16, 28, 0.3);
+  cursor: pointer;
+}
+
+.option:hover,
+.active {
+  color: #11101c;
+}
