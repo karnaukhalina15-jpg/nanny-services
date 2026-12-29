@@ -1,0 +1,22 @@
+.favorites {
+  min-height: 100vh;
+  padding: 120px 0 80px;
+  background: #f3f3f3;
+}
+
+.container {
+  max-width: 1184px;
+  margin: 0 auto;
+}
+
+.title {
+  margin-bottom: 32px;
+  color: #11101c;
+  font-size: 32px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}

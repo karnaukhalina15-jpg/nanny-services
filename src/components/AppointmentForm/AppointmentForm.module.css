@@ -1,0 +1,262 @@
+
+.form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 472px;
+  gap: 20px;
+  box-sizing: border-box;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.heading h2 {
+  margin: 0;
+  color: #11101c;
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 34px;
+  letter-spacing: -0.02em;
+}
+
+.heading p {
+  margin: 0;
+  color: rgba(17, 16, 28, 0.5);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.nannyInfo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.nannyInfo img {
+  width: 44px;
+  height: 44px;
+  border-radius: 15px;
+  object-fit: cover;
+}
+
+.nannyInfo span {
+  color: #8a8a89;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.nannyInfo p {
+  margin: 0;
+  color: #11101c;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.field label {
+  color: #11101c;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 16px 18px;
+  border: 1px solid rgba(17, 16, 28, 0.1);
+  border-radius: 12px;
+  outline: none;
+  background: #fff;
+  color: #11101c;
+  font-family: "Helvetica Neue", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.field input {
+  height: 52px;
+}
+
+.field textarea {
+  height: 100px;
+  resize: none;
+}
+
+.field input:focus,
+.field textarea:focus {
+  border-color: #103931;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #11101c;
+  opacity: 1;
+}
+
+.field span {
+  color: #e44848;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.fullWidth {
+  grid-column: 1 / -1;
+}
+
+.timeField {
+  position: relative;
+}
+
+.timeInputWrapper {
+  position: relative;
+  width: 100%;
+}
+
+.timeField .timeInput {
+  width: 100%;
+  height: 52px;
+  padding: 16px 48px 16px 18px;
+  cursor: pointer;
+}
+
+.timeField .timeInput::placeholder {
+  color: #11101c;
+}
+
+.timeIcon {
+  position: absolute;
+  top: 50%;
+  right: 18px;
+  width: 20px;
+  height: 20px;
+  color: #11101c;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.timeDropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  width: 151px;
+  height: 180px;
+  padding: 16px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 20px 69px rgba(0, 0, 0, 0.07);
+}
+
+.timeTitle {
+  flex-shrink: 0;
+  margin: 0 0 4px;
+  color: #11101c;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+.timeOption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 87px;
+  min-height: 28px;
+  padding: 2px 0;
+  border: none;
+  background: transparent;
+  color: rgba(17, 16, 28, 0.3);
+  font-family: "Helvetica Neue", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+.timeOption:hover,
+.timeOption.activeTimeOption {
+  color: #11101c;
+}
+
+.submitButton {
+  width: 100%;
+  min-height: 52px;
+  border: none;
+  border-radius: 30px;
+  background: #103931;
+  color: #fbfbfb;
+  font-family: "Helvetica Neue", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.submitButton:hover {
+  background: #1a5147;
+}
+
+.submitButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (min-width: 768px) {
+  .heading h2 {
+    font-size: 36px;
+    line-height: 42px;
+  }
+
+  .fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .timeInputWrapper {
+    width: 232px;
+  }
+
+  .timeField .timeInput {
+    width: 232px;
+  }
+
+  .submitButton {
+    width: 100%;
+  }
+}
+
+@media (min-width: 1440px) {
+  .heading h2 {
+    font-size: 40px;
+    line-height: 48px;
+  }
+
+  .heading p {
+    font-size: 16px;
+    line-height: 20px;
+  }
+}

@@ -1,28 +1,29 @@
 .card {
   display: flex;
-  gap: 24px;
-  padding: 24px;
+  flex-direction: column;
+  gap: 20px;
+  position: relative;
   width: 100%;
-  max-width: 1184px;
   min-height: 318px;
+  padding: 20px;
+  margin: 0 auto;
   box-sizing: border-box;
-
   background: #fbfbfb;
   border-radius: 24px;
 }
 
-.avatarWrapper {
+.avatar {
   position: relative;
   box-sizing: border-box;
   width: 120px;
   height: 120px;
   padding: 10px;
-  flex-shrink: 0;
   border: 2px solid rgba(240, 63, 59, 0.2);
   border-radius: 30px;
+  flex-shrink: 0;
 }
 
-.avatar {
+.avatarImage {
   display: block;
   width: 96px;
   height: 96px;
@@ -34,12 +35,21 @@
   position: absolute;
   top: 9px;
   right: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 14px;
   height: 14px;
-  box-sizing: border-box;
-  border: 2px solid #fbfbfb;
+  background: #fbfbfb;
   border-radius: 50%;
+}
+
+.onlineIndicator::after {
+  content: "";
+  width: 9.33px;
+  height: 9.33px;
   background: #38cd3e;
+  border-radius: 50%;
 }
 
 .content {
@@ -47,126 +57,329 @@
   min-width: 0;
 }
 
-.name {
-  margin: 0 0 16px;
-  font-size: 24px;
-  font-weight: 600;
-}
-
-.info {
-  margin: 8px 0;
-  color: #555555;
-  line-height: 1.5;
-}
-
-.price {
-  font-weight: 700;
-  color: #10a37f;
-}
-
-/* Top information */
-
 .topInfo {
   display: flex;
-  align-items: center;
-  gap: 24px;
   flex-wrap: wrap;
-  margin-bottom: 24px;
-  font-family: "Helvetica Neue", sans-serif;
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 24px;
-  color: #11101c;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.titleInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
 }
 
 .category {
-  color: #8a8a8a;
+  display: block;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: #8a8a89;
 }
 
-/* Location, rating and price */
+.name {
+  margin: 0;
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 500;
+  color: #11101c;
+  overflow-wrap: anywhere;
+}
 
 .detailsInfo {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 16px;
-  padding-left: 24px;
-  border-left: 1px solid rgba(17, 16, 28, 0.2);
+  gap: 12px;
+  width: 100%;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: #11101c;
+}
+.detailsInfo,
+.details,
+.reviews {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.infoLabel {
+  color: #11101c;
+}
+.detailLabel {
+  color: #8a8a89;
 }
 
 .infoGroup {
   display: flex;
   align-items: center;
   gap: 8px;
+  color: #11101c;
 }
 
-.star {
+.star,
+.reviewStar {
   color: #ffc531;
-  font-size: 18px;
 }
 
 .priceHighlight {
   color: #38cd3e;
-  font-weight: 500;
 }
 
-/* Read more */
-
-.readMore {
-  margin-top: 16px;
+.favoriteButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
   padding: 0;
   border: none;
   background: transparent;
-  color: #10a37f;
-  font-size: 16px;
-  font-weight: 600;
   cursor: pointer;
 }
 
-.readMore:hover {
-  text-decoration: underline;
+.favoriteButton svg {
+  display: block;
 }
 
-/* Appointment button */
+.details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0;
+}
+
+.detail {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 8px 16px;
+  box-sizing: border-box;
+  background: #f3f3f3;
+  border-radius: 24px;
+  font-family: "Helvetica Neue", sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: #11101c;
+}
+
+.detailValue {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.info {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  color: rgba(17, 16, 28, 0.5);
+}
+
+.readMore {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 24px;
+  margin-top: 20px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-family: "Helvetica Neue", sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: #11101c;
+  cursor: pointer;
+}
+
+.expandedContent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 24px;
+}
+
+.reviews {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 25px;
+  width: 100%;
+  max-width: 100%;
+  margin-top: 48px;
+}
+
+.review {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+}
+
+.reviewUser {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.reviewAvatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: rgba(16, 57, 49, 0.2);
+  color: #103931;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.reviewUserInfo {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+
+.reviewerName {
+  color: #11101c;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.reviewRating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #11101c;
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.reviewStar {
+  font-size: 16px;
+}
+
+.reviewComment {
+  width: 100%;
+  margin: 0;
+  color: rgba(17, 16, 28, 0.5);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+}
 
 .appointmentButton {
   display: flex;
-  justify-content: center;
   align-items: center;
-  padding: 14px 28px;
-  width: 215px;
-  height: 48px;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 48px;
+  padding: 14px;
   box-sizing: border-box;
-  background: #f03f3b;
   border: none;
   border-radius: 30px;
+  background: #103931;
+  color: #fbfbfb;
   font-family: "Helvetica Neue", sans-serif;
   font-size: 16px;
   font-weight: 500;
   line-height: 20px;
-  color: #fbfbfb;
   cursor: pointer;
   transition: background-color 250ms ease;
 }
 
 .appointmentButton:hover {
-  background: #d92f2b;
+  background: #1a5147;
 }
 
-/* Responsive */
-
-@media (max-width: 600px) {
+@media (min-width: 600px) {
   .card {
-    flex-direction: column;
+    flex-direction: row;
+    gap: 24px;
+    padding: 24px;
   }
 
-  .avatar {
-    width: 100px;
-    height: 100px;
+  .topInfo {
+    flex-wrap: nowrap;
+    align-items: center;
+  }
+
+  .titleInfo {
+    flex-shrink: 0;
+  }
+
+  .category {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .name {
+    font-size: 24px;
+    line-height: 24px;
   }
 
   .detailsInfo {
-    flex-wrap: wrap;
-    padding-left: 12px;
-    gap: 10px;
+    justify-content: flex-end;
+    width: auto;
+    margin-left: auto;
+    font-size: 14px;
+  }
+
+  .details {
+    margin: 24px 0;
+  }
+
+  .detail {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .info {
+    font-size: 16px;
+  }
+
+  .readMore {
+    margin-top: 24px;
+  }
+
+  .appointmentButton {
+    width: 215px;
+  }
+
+  .reviewComment {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .detailsInfo {
+    gap: 16px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .card {
+    max-width: 1184px;
+    min-height: 318px;
   }
 }

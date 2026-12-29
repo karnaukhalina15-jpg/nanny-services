@@ -1,16 +1,99 @@
-# React + Vite
+# 🧸 Nanny Services
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A web application that helps families find experienced and reliable nannies for their children.
 
-Currently, two official plugins are available:
+Users can browse nanny profiles, filter and sort caregivers, add profiles to their favorites, and book appointments.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## ✨ Features
 
-## React Compiler
+- **Authentication** — user registration and login with Firebase Authentication.
+- **Nanny Catalog** — browse nanny profiles loaded from Firebase Realtime Database.
+- **Filtering & Sorting** — sort nannies by name, hourly rate, and rating.
+- **Favorites** — save favorite nanny profiles. Favorites are available to authenticated users.
+- **Detailed Profiles** — view additional information and reviews about each nanny.
+- **Appointment Booking** — submit an appointment request using a validated form.
+- **Responsive Design** — interface adapted for different screen sizes.
+- **Pagination** — load nanny profiles in batches.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠️ Technologies
 
-## Expanding the ESLint configuration
+- React
+- TypeScript
+- Vite
+- React Router
+- Firebase Authentication
+- Firebase Realtime Database
+- React Hook Form
+- Yup
+- CSS Modules
+- JavaScript (ES6+)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 🚀 Getting Started
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/karnaukhalina15-jpg/nanny-services.git
+```
+
+### 2. Navigate to the project directory
+
+```bash
+cd nanny-services
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Configure environment variables
+
+Create a `.env` file in the root directory and add your Firebase configuration:
+
+```env
+VITE_FIREBASE_API_KEY=your_api_key
+VITE_FIREBASE_AUTH_DOMAIN=your_auth_domain
+VITE_FIREBASE_DATABASE_URL=your_database_url
+VITE_FIREBASE_PROJECT_ID=your_project_id
+VITE_FIREBASE_STORAGE_BUCKET=your_storage_bucket
+VITE_FIREBASE_MESSAGING_SENDER_ID=your_sender_id
+VITE_FIREBASE_APP_ID=your_app_id
+```
+
+### 5. Start the development server
+
+```bash
+npm run dev
+```
+
+## 📁 Project Structure
+
+```text
+src/
+├── components/
+├── context/
+├── hooks/
+├── pages/
+├── schemas/
+├── services/
+├── types/
+├── utils/
+├── App.tsx
+└── main.tsx
+```
+
+## 🔗 Links
+
+- **GitHub Repository:** [Nanny Services](https://github.com/karnaukhalina15-jpg/nanny-services)
+- **Live Demo:** [Add deployment URL]
+
+## 👩‍💻 Author
+
+**Alina Yevdoshenko**
+
+Junior Full-Stack Developer
+
+- GitHub: [karnaukhalina15-jpg](https://github.com/karnaukhalina15-jpg)
+- LinkedIn: [Alina Yevdoshenko](https://www.linkedin.com/in/alina-yevdoshenko/)

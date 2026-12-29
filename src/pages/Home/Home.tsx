@@ -16,7 +16,18 @@ const Home = () => {
             <p>Find Babysitters Online for All Occasions</p>
 
             <Link to="/nannies" className={styles.getStarted}>
-              Get started <span>↗</span>
+              Get started{" "}
+              <span>
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 18 18"
+                  fill="white"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <use href="/symbol-defs.svg#icon-arrow-up-right" />
+                </svg>
+              </span>
             </Link>
           </div>
         </div>

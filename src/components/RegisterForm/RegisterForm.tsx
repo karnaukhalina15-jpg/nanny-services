@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 
@@ -6,7 +7,7 @@ import {
   type RegisterFormData,
 } from "../../schemas/authSchema";
 
-import { useAuth } from "../../context/AuthContext";
+import { useAuth } from "../../hooks/useAuth";
 import styles from "./RegisterForm.module.css";
 
 interface RegisterFormProps {
@@ -15,18 +16,26 @@ interface RegisterFormProps {
 
 const RegisterForm = ({ onSuccess }: RegisterFormProps) => {
   const { register: registerUser } = useAuth();
+  const [showPassword, setShowPassword] = useState(false);
 
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors, isSubmitting },
   } = useForm<RegisterFormData>({
     resolver: yupResolver(registerSchema),
+    defaultValues: {
+      name: "",
+      email: "",
+      password: "",
+    },
   });
 
   const onSubmit = async (data: RegisterFormData) => {
     try {
-      await registerUser(data.email, data.password);
+      await registerUser(data.name, data.email, data.password);
+      reset();
       onSuccess();
     } catch (error) {
       console.error("Registration error:", error);
@@ -43,6 +52,7 @@ const RegisterForm = ({ onSuccess }: RegisterFormProps) => {
         <input
           type="text"
           placeholder="Enter your name"
+          autoComplete="name"
           {...register("name")}
         />
         {errors.name && (
@@ -55,6 +65,7 @@ const RegisterForm = ({ onSuccess }: RegisterFormProps) => {
         <input
           type="email"
           placeholder="Enter your email"
+          autoComplete="email"
           {...register("email")}
         />
         {errors.email && (
@@ -64,11 +75,45 @@ const RegisterForm = ({ onSuccess }: RegisterFormProps) => {
 
       <label className={styles.label}>
         Password
-        <input
-          type="password"
-          placeholder="Enter your password"
-          {...register("password")}
-        />
+        <div className={styles.passwordWrapper}>
+          <input
+            type={showPassword ? "text" : "password"}
+            placeholder="Enter your password"
+            autoComplete="new-password"
+            {...register("password")}
+          />
+
+          <button
+            type="button"
+            className={styles.passwordToggle}
+            onClick={() => setShowPassword((prev) => !prev)}
+            aria-label={showPassword ? "Hide password" : "Show password"}
+          >
+            {showPassword ? (
+              <svg
+                width="32"
+                height="32"
+                viewBox="0 0 32 32"
+                fill="transparent"
+                stroke="black"
+                aria-hidden="true"
+              >
+                <use href="/symbol-defs.svg#icon-eye" />
+              </svg>
+            ) : (
+              <svg
+                width="32"
+                height="32"
+                viewBox="0 0 32 32"
+                fill="transparent"
+                stroke="black"
+                aria-hidden="true"
+              >
+                <use href="/symbol-defs.svg#icon-eye-off" />
+              </svg>
+            )}
+          </button>
+        </div>
         {errors.password && (
           <span className={styles.error}>{errors.password.message}</span>
         )}

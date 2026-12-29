@@ -25,7 +25,7 @@ const options: FilterOption[] = [
 ];
 
 const Filters = ({ onFilterChange }: FiltersProps) => {
-  const [selected, setSelected] = useState<FilterOption>("A to Z");
+  const [selected, setSelected] = useState<FilterOption>("Show all");
   const [isOpen, setIsOpen] = useState(false);
 
   const handleSelect = (option: FilterOption) => {

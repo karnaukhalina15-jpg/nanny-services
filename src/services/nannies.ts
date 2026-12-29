@@ -1,9 +1,36 @@
-import { ref, get } from "firebase/database";
+import {
+  ref,
+  get,
+  query,
+  orderByKey,
+  limitToFirst,
+  startAfter,
+} from "firebase/database";
 
 import { database } from "./firebase";
 import type { Nanny } from "../types";
 
-export const getNannies = async (): Promise<Nanny[]> => {
+export const getNanniesPage = async (lastId?: string): Promise<Nanny[]> => {
+  const nanniesRef = ref(database);
+
+  const nanniesQuery = lastId
+    ? query(nanniesRef, orderByKey(), startAfter(lastId), limitToFirst(3))
+    : query(nanniesRef, orderByKey(), limitToFirst(3));
+
+  const snapshot = await get(nanniesQuery);
+
+  if (!snapshot.exists()) {
+    return [];
+  }
+
+  return Object.entries(snapshot.val())
+    .filter(([id]) => /^\d+$/.test(id))
+    .map(([id, nanny]) => ({
+      ...(nanny as Omit<Nanny, "id">),
+      id,
+    }));
+};
+export const getAllNannies = async (): Promise<Nanny[]> => {
   const nanniesRef = ref(database);
   const snapshot = await get(nanniesRef);
 
@@ -11,10 +38,10 @@ export const getNannies = async (): Promise<Nanny[]> => {
     return [];
   }
 
-  const data = snapshot.val();
-
-  return Object.entries(data).map(([id, nanny]) => ({
-    ...(nanny as Omit<Nanny, "id">),
-    id,
-  }));
+  return Object.entries(snapshot.val())
+    .filter(([id]) => /^\d+$/.test(id))
+    .map(([id, nanny]) => ({
+      ...(nanny as Omit<Nanny, "id">),
+      id,
+    }));
 };

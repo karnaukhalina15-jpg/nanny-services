@@ -1,7 +1,8 @@
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { loginSchema, type LoginFormData } from "../../schemas/authSchema";
-import { useAuth } from "../../context/AuthContext";
+import { useAuth } from "../../hooks/useAuth";
 import styles from "./LoginForm.module.css";
 
 interface LoginFormProps {
@@ -10,6 +11,7 @@ interface LoginFormProps {
 
 const LoginForm = ({ onSuccess }: LoginFormProps) => {
   const { login } = useAuth();
+  const [showPassword, setShowPassword] = useState(false);
 
   const {
     register,
@@ -38,6 +40,7 @@ const LoginForm = ({ onSuccess }: LoginFormProps) => {
         <input
           type="email"
           placeholder="Enter your email"
+          autoComplete="email"
           {...register("email")}
         />
         {errors.email && (
@@ -47,11 +50,43 @@ const LoginForm = ({ onSuccess }: LoginFormProps) => {
 
       <label className={styles.label}>
         Password
-        <input
-          type="password"
-          placeholder="Enter your password"
-          {...register("password")}
-        />
+        <div className={styles.passwordWrapper}>
+          <input
+            type={showPassword ? "text" : "password"}
+            placeholder="Enter your password"
+            autoComplete="current-password"
+            {...register("password")}
+          />
+
+          <button
+            type="button"
+            className={styles.passwordToggle}
+            onClick={() => setShowPassword((prev) => !prev)}
+            aria-label={showPassword ? "Hide password" : "Show password"}
+          >
+            {showPassword ? (
+              <svg
+                width="32"
+                height="32"
+                viewBox="0 0 32 32"
+                fill="transparent"
+                stroke="black"
+              >
+              <use href="/symbol-defs.svg#icon-eye" />
+              </svg>
+            ) : (
+              <svg
+                width="32"
+                height="32"
+                viewBox="0 0 32 32"
+                fill="transparent"
+                stroke="black"
+              >
+                <use href="/symbol-defs.svg#icon-eye-off" />
+              </svg>
+            )}
+          </button>
+        </div>
         {errors.password && (
           <span className={styles.error}>{errors.password.message}</span>
         )}
