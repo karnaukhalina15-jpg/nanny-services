@@ -34,7 +34,10 @@ const LoginForm = ({ onSuccess }: LoginFormProps) => {
   return (
     <form className={styles.form} onSubmit={handleSubmit(onSubmit)}>
       <h2 className={styles.title}>Log In</h2>
-
+      <p className={styles.description}>
+        Welcome back! Please enter your credentials to access your account and
+        continue your babysitter search.
+      </p>
       <label className={styles.label}>
         Email
         <input
@@ -72,7 +75,7 @@ const LoginForm = ({ onSuccess }: LoginFormProps) => {
                 fill="transparent"
                 stroke="black"
               >
-              <use href="/symbol-defs.svg#icon-eye" />
+                <use href="/symbol-defs.svg#icon-eye" />
               </svg>
             ) : (
               <svg
